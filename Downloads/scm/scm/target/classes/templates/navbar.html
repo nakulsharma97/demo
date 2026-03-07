@@ -1,0 +1,99 @@
+<nav data-th-fragment="navbar" class="bg-white dark:bg-gradient-to-r dark:bg-gray-900 dark:via-slate-800 dark:to-slate-900
+         sticky top-0 z-50 border-b border-gray-200 dark:border-slate-700 shadow-sm">
+
+  <div class="max-w-screen-xl mx-auto flex items-center justify-between h-16 px-6">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center space-x-3">
+      <img data-th-src="@{images/telephone.png}" class="h-7" alt="Logo" />
+      <span class="text-xl font-semibold whitespace-nowrap text-gray-900 dark:text-white">
+        SCM2.0
+      </span>
+    </a>
+    <!-- End Logo -->
+
+    <!-- Navbar Links -->
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+      <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium 
+                   border border-gray-200 dark:border-slate-700
+                   rounded-lg bg-gray-50 dark:bg-slate-800
+                   md:space-x-8 md:flex-row md:mt-0 md:border-0 
+                   md:bg-white md:dark:bg-transparent">
+
+        <li>
+          <a data-th-href="@{/home}" class="block py-2 px-3 rounded transition duration-200
+                           text-gray-900 dark:text-gray-300
+                           hover:bg-gray-100 dark:hover:bg-slate-700
+                           md:hover:bg-transparent 
+                           md:hover:text-indigo-600 dark:md:hover:text-white md:p-0">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a data-th-href="@{/about}" class="block py-2 px-3 rounded transition duration-200
+                           text-gray-900 dark:text-gray-300
+                           hover:bg-gray-100 dark:hover:bg-slate-700
+                           md:hover:bg-transparent 
+                           md:hover:text-indigo-600 dark:md:hover:text-white md:p-0">
+            About
+          </a>
+        </li>
+
+        <li>
+          <a data-th-href="@{/services}" class="block py-2 px-3 rounded transition duration-200
+                           text-gray-900 dark:text-gray-300
+                           hover:bg-gray-100 dark:hover:bg-slate-700
+                           md:hover:bg-transparent 
+                           md:hover:text-indigo-600 dark:md:hover:text-white md:p-0">
+            Services
+          </a>
+        </li>
+
+        <li>
+          <a data-th-href="@{/contact}" class="block py-2 px-3 rounded transition duration-200
+                           text-gray-900 dark:text-gray-300
+                           hover:bg-gray-100 dark:hover:bg-slate-700
+                           md:hover:bg-transparent 
+                           md:hover:text-indigo-600 dark:md:hover:text-white md:p-0">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Side Buttons -->
+    <div class="flex items-center md:order-2 gap-3">
+
+      <!-- Dark / Light Toggle -->
+      <button id="theme_change_button" 
+      class="flex items-center gap-2 
+               bg-gray-900 hover:bg-gray-300
+               px-3 py-2 
+               rounded-lg
+               dark:text-black 
+               dark:bg-gray-600 dark:hover:bg-gray-100
+               border border-gray-900 
+               shadow-sm
+               text-gray-800
+               transition">
+  <i class="fa-regular fa-lightbulb"></i>
+ <span>Light</span>
+</button>
+
+      <a data-th-href="@{'/login'}" class="text-white bg-indigo-600 hover:bg-indigo-700
+            dark:bg-indigo-500 dark:hover:bg-indigo-400
+            px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+        Login
+      </a>
+
+      <a data-th-href="@{/register}" class="text-white bg-indigo-600 hover:bg-indigo-700
+            dark:bg-indigo-500 dark:hover:bg-indigo-400
+            px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+        Sign Up
+      </a>
+
+    </div>
+
+  </div>
+</nav>
