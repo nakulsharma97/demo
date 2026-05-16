@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useOptionalTheme } from '../context/ThemeContext';
+import MobileBottomNav from '../components/MobileBottomNav';
 import client from '../api/client';
 import SearchFilters from '../components/SearchFilters';
 import DateTimePicker from '../components/DateTimePicker';
@@ -20,7 +20,6 @@ const parseMentorScore = (value) => {
 
 export default function Dashboard({ onLogout, language, page = 'mentors', notify }) {
   const navigate = useNavigate();
-  const theme = useOptionalTheme();
   const changeLanguage = () => {
     const next = (localStorage.getItem('language') || 'en') === 'en' ? 'hi' : 'en';
     localStorage.setItem('language', next);
@@ -1677,44 +1676,7 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
           </div>
         </main>
 
-        <nav className="fixed bottom-0 z-50 w-full border-t border-outline-variant/15 bg-white/90 backdrop-blur-md shadow-[0px_-12px_32px_rgba(17,28,45,0.04)] md:hidden">
-          <div className="flex h-20 items-center justify-around px-4 pb-safe">
-            <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-primary transition-all" to="/mentors">
-              <span className="material-symbols-outlined">dashboard</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Overview</span>
-            </Link>
-            <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/sessions">
-              <span className="material-symbols-outlined">group</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Students</span>
-            </Link>
-            <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/sessions">
-              <span className="material-symbols-outlined">calendar_today</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Schedule</span>
-            </Link>
-            <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/wallet">
-              <span className="material-symbols-outlined">insights</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Analytics</span>
-            </Link>
-            <button
-              type="button"
-              className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all"
-              onClick={() => theme?.toggle?.()}
-              aria-label="Toggle dark mode"
-            >
-              <span className="material-symbols-outlined">{theme?.isDark ? 'light_mode' : 'dark_mode'}</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Theme</span>
-            </button>
-            <button
-              type="button"
-              className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all"
-              onClick={changeLanguage}
-              aria-label="Switch language"
-            >
-              <span className="material-symbols-outlined">language</span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">{(localStorage.getItem('language')||'en').toUpperCase()}</span>
-            </button>
-          </div>
-        </nav>
+        <MobileBottomNav />
       </div>
     );
   }

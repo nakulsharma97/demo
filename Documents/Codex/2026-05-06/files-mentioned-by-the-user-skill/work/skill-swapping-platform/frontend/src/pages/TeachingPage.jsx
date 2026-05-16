@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import client from '../api/client';
-import { useOptionalTheme } from '../context/ThemeContext';
+import MobileBottomNav from '../components/MobileBottomNav';
 import { getErrorFeedback, getInfoFeedback, showInfoFeedback } from '../utils/comingSoon';
 
 const SESSION_DRAFT_STORAGE_KEY = 'teachSessionDraft:v1';
@@ -1096,44 +1096,7 @@ export default function TeachingPage({ notify }) {
         </div>
       )}
 
-      <nav className="fixed bottom-0 z-50 w-full border-t border-outline-variant/15 bg-white/90 backdrop-blur-md shadow-[0px_-12px_32px_rgba(17,28,45,0.04)] md:hidden">
-        <div className="flex h-20 items-center justify-around px-4 pb-safe">
-          <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-primary transition-all" to="/teach">
-            <span className="material-symbols-outlined">school</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Teach</span>
-          </Link>
-          <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/resources">
-            <span className="material-symbols-outlined">library_books</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Resources</span>
-          </Link>
-          <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/sessions">
-            <span className="material-symbols-outlined">calendar_today</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Schedule</span>
-          </Link>
-          <Link className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all hover:text-primary" to="/home">
-            <span className="material-symbols-outlined">account_circle</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Profile</span>
-          </Link>
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all"
-            onClick={() => useOptionalTheme()?.toggle?.()}
-            aria-label="Toggle dark mode"
-          >
-            <span className="material-symbols-outlined">dark_mode</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">Theme</span>
-          </button>
-          <button
-            type="button"
-            className="flex flex-col items-center justify-center rounded-xl px-4 py-1 text-on-surface-variant transition-all"
-            onClick={() => { const next = (localStorage.getItem('language')||'en') === 'en' ? 'hi' : 'en'; localStorage.setItem('language', next); window.location.reload(); }}
-            aria-label="Switch language"
-          >
-            <span className="material-symbols-outlined">language</span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider">{(localStorage.getItem('language')||'en').toUpperCase()}</span>
-          </button>
-        </div>
-      </nav>
+      <MobileBottomNav />
     </div>
   );
 }
