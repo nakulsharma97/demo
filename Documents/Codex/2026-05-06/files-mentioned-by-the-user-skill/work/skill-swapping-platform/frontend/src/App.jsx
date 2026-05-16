@@ -259,7 +259,13 @@ export default function App() {
       setToken(oauthToken);
       setAuthMode(null);
       setOauthError('');
-      navigate('/home', { replace: true });
+      const post = localStorage.getItem('auth_post_redirect');
+      if (post) {
+        localStorage.removeItem('auth_post_redirect');
+        navigate(post, { replace: true });
+      } else {
+        navigate('/home', { replace: true });
+      }
       return;
     }
 
@@ -565,7 +571,13 @@ export default function App() {
               title: loggedMode === 'signup' ? 'Account created' : 'Welcome back',
               message: 'Authentication successful. Loading your dashboard.'
             });
-            navigate('/home', { replace: true });
+            const post = localStorage.getItem('auth_post_redirect');
+            if (post) {
+              localStorage.removeItem('auth_post_redirect');
+              navigate(post, { replace: true });
+            } else {
+              navigate('/home', { replace: true });
+            }
           }}
         />
       )}

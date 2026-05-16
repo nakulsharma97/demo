@@ -25,6 +25,14 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
     localStorage.setItem('language', next);
     window.location.reload();
   };
+  const requireLoginAndGo = (target) => {
+    if (localStorage.getItem('token')) {
+      navigate(target);
+      return;
+    }
+    localStorage.setItem('auth_post_redirect', target);
+    navigate('/login');
+  };
   const [searchParams, setSearchParams] = useSearchParams();
   const initialMentorQuery = String(searchParams.get('q') || '').trim();
   const initialMentorSort = ALLOWED_MENTOR_SORTS.has(searchParams.get('sort')) ? searchParams.get('sort') : 'score';
@@ -1800,7 +1808,7 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
                             Matched: {(mentor.hitSkills || []).join(', ') || 'General relevance'}
                           </div>
                           <div className="inline-actions">
-                            <Link className="meeting-link" to={`/mentors/${mentor.mentorId}`}>View profile</Link>
+                            <a className="meeting-link" href={`/mentors/${mentor.mentorId}`} onClick={(e) => { e.preventDefault(); requireLoginAndGo(`/mentors/${mentor.mentorId}`); }}>View profile</a>
                             {alreadySaved ? (
                               <button type="button" onClick={() => handleRemoveMentor(mentor.mentorId)}>Remove</button>
                             ) : (
@@ -2079,7 +2087,7 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
                 <strong>{result.mentorName}</strong> | Score: {result.score}
                 <div className="muted">Skill match: {result.skillMatch}, Rating: {result.ratingScore}, Response: {result.responseTimeScore}, Completion: {result.completionRateScore}</div>
                 <div className="inline-actions">
-                  <Link className="meeting-link" to={`/mentors/${result.mentorId}`}>Open public profile</Link>
+                  <a className="meeting-link" href={`/mentors/${result.mentorId}`} onClick={(e) => { e.preventDefault(); requireLoginAndGo(`/mentors/${result.mentorId}`); }}>Open public profile</a>
                   <button type="button" onClick={() => handleBookNearestSession(result.mentorId)}>Book now</button>
                   <button
                     type="button"
@@ -2216,7 +2224,7 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
               <li key={item.id}>
                 {item.mentor?.fullName}
                 {item.mentor?.id && (
-                  <Link className="meeting-link" to={`/mentors/${item.mentor.id}`}>View profile</Link>
+                  <a className="meeting-link" href={`/mentors/${item.mentor.id}`} onClick={(e) => { e.preventDefault(); requireLoginAndGo(`/mentors/${item.mentor.id}`); }}>View profile</a>
                 )}
                 <button type="button" onClick={() => handleRemoveMentor(item.mentor?.id)}>Remove</button>
               </li>
