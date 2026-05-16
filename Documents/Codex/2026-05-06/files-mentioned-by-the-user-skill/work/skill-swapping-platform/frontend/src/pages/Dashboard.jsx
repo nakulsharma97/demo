@@ -2626,7 +2626,7 @@ export default function Dashboard({ onLogout, language, page = 'mentors', notify
                 </div>
 
                 <div className="mentor-result-card-actions">
-                  <Link className="meeting-link" to={`/mentors/${result.mentorId}`}>Open public profile</Link>
+                  <a className="meeting-link" href={`/mentors/${result.mentorId}`} onClick={(e) => { e.preventDefault(); requireLoginAndGo(`/mentors/${result.mentorId}`); }}>Open public profile</a>
                   <button type="button" onClick={() => handleBookNearestSession(result.mentorId)}>Book now</button>
                   <button
                     type="button"
