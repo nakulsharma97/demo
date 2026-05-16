@@ -16,7 +16,6 @@ const MessagesPage = lazy(() => import('./pages/MessagesPage'));
 const AdminOperationsPage = lazy(() => import('./pages/AdminOperationsPage'));
 const WalletPage = lazy(() => import('./pages/WalletPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
-import Navbar from './components/Navbar';
 import AuthModal from './components/AuthModal';
 import ToastCenter from './components/ToastCenter';
 import OfflineStatusBanner from './components/OfflineStatusBanner';
@@ -343,20 +342,7 @@ export default function App() {
 
         <OfflineStatusBanner />
 
-        {!hideGlobalNavbar && (
-          <Navbar
-            isLoggedIn={isLoggedIn}
-            profile={profile}
-            onOpenProfile={() => navigate('/profile-setup')}
-            onOpenNotifications={() => navigate('/home')}
-            onLogout={handleLogout}
-            authMode={authMode}
-            onSelectAuthMode={handleSelectAuthMode}
-            language={language}
-            onLanguageChange={handleLanguageChange}
-            unreadNotifications={unreadNotifications}
-          />
-        )}
+        {/* Global navbar removed — using per-page bottom nav for mobile and page headers for desktop */}
 
       <div
         key={routeTransitionKey}
