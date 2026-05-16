@@ -316,20 +316,29 @@ body {
 .app-shell {
   min-height: 100vh;
   animation: app-fade-in 0.45s ease;
-  /* Reserve space for the fixed navbar to avoid content overlap */
-  padding-top: 92px;
+  /* Top padding removed because global navbar is not rendered */
+  padding-top: 0;
+  border-top: 0;
 }
 
 @media (max-width: 1024px) {
-  .app-shell { padding-top: 84px; }
+  .app-shell { padding-top: 0; }
 }
 
 @media (max-width: 767px) {
-  .app-shell { padding-top: 72px; }
+  .app-shell { padding-top: 0; }
 }
 
 .route-transition {
   animation: route-fade-slide 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Override any page-level horizontal borders left from other components */
+.app-shell,
+.app-shell > * {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
 }
 
 @keyframes route-fade-slide {
