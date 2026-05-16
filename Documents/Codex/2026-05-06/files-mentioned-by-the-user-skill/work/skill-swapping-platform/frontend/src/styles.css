@@ -315,15 +315,16 @@ body {
 .app-shell {
   min-height: 100vh;
   animation: app-fade-in 0.45s ease;
+  /* Reserve space for the fixed navbar to avoid content overlap */
+  padding-top: 92px;
 }
 
-/* Reserve space for the fixed navbar to avoid content overlap */
-.app-shell {
-  padding-top: 96px;
+@media (max-width: 1024px) {
+  .app-shell { padding-top: 84px; }
 }
 
 @media (max-width: 767px) {
-  .app-shell { padding-top: 76px; }
+  .app-shell { padding-top: 72px; }
 }
 
 .route-transition {
