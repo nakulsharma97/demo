@@ -28,6 +28,7 @@
   --nav-text-secondary: rgba(214, 236, 245, 0.88);
   --nav-border: rgba(220, 236, 245, 0.16);
   --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-hover-strong: rgba(255,255,255,0.12);
   
   /* Cards & Surfaces */
   --card-bg: #ffffff;
