@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-montserrat-text: "Montserrat", sans-serif;
+  --font-libre-caslon-text: "Libre Caslon Text", serif;
+
+  --color-primary: #f2e5d0;
+  --color-secondary: #f9f3ee;
+  --color-tertiary: #fca72c;
+  --color-dark: #725b3a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(252, 167, 44, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(114, 91, 58, 0.12), transparent 25%),
+    linear-gradient(180deg, #f5e9d9 0%, #f9f3ee 40%, #f2e5d0 100%);
+  background-attachment: fixed;
+  color: #725b3a;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(252, 167, 44, 0.9);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(252, 167, 44, 0.35);
+  color: #4a3924;
+}
+
+.scrollbar::-webkit-scrollbar {
+  @apply w-2;
+}
+
+/* Track */
+.scrollbar::-webkit-scrollbar-track {
+  @apply bg-dark/40;
+}
+
+/* Handle */
+.scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-dark/80;
+}
+
+/* Handle on hover */
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
